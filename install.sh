@@ -50,7 +50,13 @@ echo "Extracting binary..."
 gunzip -f "$CORE_BIN_GZ"
 
 chmod +x "$CORE_BIN"
+
+# For CentOS/RHEL compatibility with sudo paths, link into /usr/bin rather than /usr/local/bin
+TCBB_BIN="/usr/bin/tcbb"
 ln -sf "$CORE_BIN" "$TCBB_BIN"
+
+# Also link into /usr/local/bin for standard setups
+ln -sf "$CORE_BIN" "/usr/local/bin/tcbb"
 
 echo "Initializing configuration securely..."
 "$TCBB_BIN" init "$SERVER_PORT" "$PUBLIC_PATH" "$ADMIN_PASS"
